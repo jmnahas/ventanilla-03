@@ -1,0 +1,7 @@
+.qa/
+.unslop-anything/
+node_modules/
+__pycache__/
+*.zip
+*.log
+.env*

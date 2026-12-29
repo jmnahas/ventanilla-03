@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172432">
+<title>Ventanilla 03 · Un día en ANSES</title>
+<meta name="description" content="Atendé la ventanilla de una oficina ficticia de ANSES. Cinco días de trámites, sellos y mate en pixel art.">
+<link rel="icon" href="assets/sol.png">
+<link rel="preload" as="font" href="assets/jersey-10.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.mjs"></script>
+</head>
+<body>
+<main>
+<header>
+  <h1><span class="flag"><img src="assets/sol.png" alt=""></span>VENTANILLA <b>03</b></h1>
+  <div class="stats">
+    <span><img src="assets/dia.png" alt=""><span id="day"></span></span>
+    <span><img src="assets/hora.png" alt=""><time id="hour"></time></span>
+    <span><img src="assets/gente.png" alt="Atendidos"><span id="count"></span></span>
+    <span id="lives" role="img"></span>
+  </div>
+  <nav aria-label="Opciones del juego">
+    <button id="audio" aria-label="Sonido" aria-pressed="true"><img alt="" src="assets/sonido.png"></button>
+    <button id="help" aria-label="Cómo jugar">?</button>
+    <button id="pause" aria-label="Pausa"><img alt="" src="assets/pausa.png"></button>
+  </nav>
+</header>
+<section class="room" aria-label="Atención al público">
+  <div class="scene">
+    <div class="brand"><img src="assets/sol.png" alt="">ANSES</div>
+    <div class="led">TURNO<strong id="number"></strong></div>
+    <img id="visitor" class="visitor" alt="">
+    <div class="counter"></div>
+    <img class="files" src="assets/archivos.png" alt="">
+    <img class="mate" src="assets/mate.png" alt="">
+  </div>
+  <div class="bubble" aria-live="polite"><h2 id="name"></h2><span id="speech"></span></div>
+</section>
+<section class="desk" aria-label="Mesa de trabajo">
+  <div class="papers">
+    <article class="rules">
+      <div class="rings"></div>
+      <h2>Reglamento <span id="ruleDay"></span></h2>
+      <ul id="rules"></ul>
+      <div class="rulefoot"><span>ANSES</span><button id="book">Ver todo</button></div>
+    </article>
+    <article class="idcard">
+      <div class="country"><img src="assets/sol.png" alt=""><div>REPÚBLICA ARGENTINA<small>DOCUMENTO NACIONAL DE IDENTIDAD</small></div></div>
+      <div class="data">
+        <img alt="" id="photo">
+        <div><small>Apellido</small><b id="surname"></b><small>Nombre</small><b id="first"></b><small>Documento</small><b id="dni"></b></div>
+      </div>
+      <div class="barcode"></div>
+      <span class="idflag"></span>
+    </article>
+    <div class="folder">
+      <div id="tabs" role="group" aria-label="Papeles entregados"></div>
+      <article id="paper" class="form" aria-live="polite"></article>
+    </div>
+  </div>
+  <div class="controls" id="actions">
+    <button class="btn amber" id="mark"><img alt="" src="assets/lapiz.png"><span>Marcar error</span></button>
+    <button class="btn red" id="reject"><img alt="" src="assets/no.png">Rechazar</button>
+    <button class="btn green" id="accept"><img alt="" src="assets/ok.png">Aprobar</button>
+  </div>
+  <div class="controls" id="feedback" hidden>
+    <div role="status" id="verdict"></div><button class="btn amber" id="next">Siguiente</button>
+  </div>
+</section>
+</main>
+<dialog aria-labelledby="title"><div class="dialoghead"><h2 id="title"></h2><button id="close" aria-label="Cerrar">×</button></div><div id="body"></div></dialog>
+<noscript>Activá JavaScript para jugar.</noscript>
+</body>
+</html>
