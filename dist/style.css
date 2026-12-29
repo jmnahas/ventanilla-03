@@ -260,3 +260,90 @@ button:disabled{opacity:.56;cursor:default}
 @container game (max-width:400px){
  .form b{overflow-wrap:anywhere}
 }
+
+/* El mostrador tapa el borde inferior del personaje durante los pasos. */
+main[data-walk] .bubble,main[data-walk] #said{visibility:hidden}
+main[data-walk] .visitor{transform-origin:50% 100%}
+main[data-walk] .desk{overflow:clip}
+main[data-walk] .controls{visibility:hidden}
+main[data-walk=leaving] .visitor{animation:leaving .56s steps(18,end) both,steps .23s steps(3,end) infinite}
+main[data-walk=arriving] .visitor{animation:arriving .69s steps(23,end) both,steps .23s steps(3,end) infinite}
+main[data-walk=leaving] :is(.folder,.idcard){animation:returnPaper .29s steps(9) both}
+main[data-walk=arriving] :is(.folder,.idcard){animation:givePaper .25s .42s steps(9) both}
+@keyframes leaving{
+  0%{transform:translateX(-50%)}
+  25%{transform:translateX(calc(-50% - 4cqw)) scale(.94);filter:brightness(.66)}
+  80%{transform:translateX(calc(-50% - 27cqw)) scale(.8);filter:brightness(.23);opacity:1}
+  100%{transform:translateX(calc(-50% - 37cqw)) scale(.76);opacity:0;filter:brightness(.18)}
+}
+@keyframes arriving{
+  0%{transform:translateX(calc(-50% + 38cqw)) scale(.67);filter:brightness(.2);opacity:0}
+  18%{opacity:1}
+  69%{transform:translateX(calc(-50% + 6cqw)) scale(.88);filter:brightness(.42)}
+  92%{transform:translateX(-50%) scale(.98);filter:brightness(.95)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes steps{50%{translate:0 -2.3%}}
+@keyframes givePaper{from{translate:0 -130%;opacity:0}}
+@keyframes returnPaper{to{translate:0 -130%;opacity:0}}
+/* Comparación en el escritorio */
+[data-point]{position:relative}
+.target{position:absolute;inset:0;width:100%;height:100%;padding:0;background:#fbc43422;outline:2px dashed #9c561b;border:none;cursor:crosshair;z-index:2}
+.target:hover,.target:focus-visible{background:#ffba3366;outline:3px solid #a44717}
+.picked .target,.flagged .target{outline:3px solid #b02629;background:#df3d3626}
+.picked .target:after{position:absolute;right:-.4em;top:-.4em;content:'1';background:#a02427;color:white;font:1.15rem Jersey;padding:.06em .36em;box-shadow:2px 2px #42202b}
+.inspecting .form .signed{transform:none}
+.inspecting .rules li[data-point]{padding-block:.15em}
+.inspecting .missing{margin:1.25em auto;min-width:80%;padding:.18em}
+.stamp{pointer-events:none}
+#thread,#thread svg{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:4}
+#thread path{fill:none;stroke:#ffedbd;stroke-width:6;stroke-linecap:round}
+#thread path+path{stroke:#a02427;stroke-width:4;stroke-dasharray:8 6}
+#guide,#said{background:#182a3a;color:#ffedc4;font:1.36em/1.05 Terminal;padding:.52em .9em;border:3px solid #0e1825;box-shadow:0 .16em #351e26}
+#guide{max-width:32em}
+#said{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:1.15em;padding:.32em .65em;text-align:center;width:max-content;max-width:85%;overflow-wrap:anywhere}
+#inspect .btn{font-size:1.52em;min-width:5em}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-bottom:1em}
+.evidence span{padding:.6em .2em;font:1.3em/1 Terminal;text-align:center;outline:2px dashed #ab3832;color:#66272a;background:#efca94;align-content:center}
+.line{display:block;width:100%;text-align:left;background:#fff5d6;padding:.45em .65em;margin-bottom:.48em;color:#1b3345;font:1.35em/1.04 Terminal;border:2px solid #284254;box-shadow:0 3px #98734d}
+.line:hover,.line:focus-visible{background:#ffce70;filter:none}
+#own label{margin-top:.7em;padding-left:0;border:0}
+#own>div{display:flex;gap:.4em}
+#words{height:auto;font:1.12em Terminal;padding:.3em;background:#fffae6;border:2px solid #59433a;min-width:0;flex:1}
+#body #own button{margin:0;min-width:auto;font-size:1.25em;padding:.4em .6em}
+#wallet{color:#a7df86}
+.banknote{transform:rotate(-5deg);background:repeating-linear-gradient(50deg,#a7cd84 0 2px,#b7db93 3px 5px);padding:.24em .55em;color:#1d4539;border:.14em double #315841;box-shadow:0 0 0 4px #ccdf9e,0 6px 0 4px #462930;display:flex;align-items:center;gap:.5em;font:1.8em Jersey;animation:handOver .4s steps(8)}
+.banknote img{height:1em}
+@keyframes handOver{from{translate:0 -60px;opacity:0}}
+@container game (max-width:960px){
+  #said{bottom:0;font-size:1.1rem;max-width:98%}
+  #deal .btn{font-size:1.46em}
+}
+@container game (max-width:740px){
+  #inspect,#deal{flex-wrap:nowrap;gap:.55em}
+  #guide{font-size:1.12em;padding:.3em .45em}
+  #inspect .btn{font-size:1.13em;padding:.35em .4em;flex:none;min-width:0}
+  #deal .btn{font-size:1.15em;min-width:0}
+  .banknote{font-size:1.22em;gap:.15em;padding:.25em;flex-shrink:0;margin:0 .32em}
+  #said{font-size:1rem;padding:.18em .38em}
+  .room:has(#said:not([hidden])){height:max(208px,37vw)}
+  .room:has(#said:not([hidden])) .visitor{max-width:24%;object-fit:contain;object-position:bottom}
+  .room:has(#said:not([hidden])) .bubble{top:16%}
+  .stats:has(#wallet:not([hidden])){font-size:clamp(1rem,4.3vw,1.42rem)}
+  .inspecting .rules li[data-point]{margin-block:.26em}
+  .inspecting .form b[data-point]{margin-block:.16em}
+  .target{min-height:22px}
+}
+
+
+#first .target:after{display:none}
+.risk{display:flex;align-items:center;gap:1.2em}
+.risk>span{color:#fff2cb;text-shadow:1px 2px #46202b;font:1.24em/.97 Terminal}
+@container game (max-width:740px){
+  .risk{display:block}
+  .risk>span{display:block;font-size:1rem;text-align:center;margin-top:.62em}
+  #deal{gap:.3em;align-items:center}
+  #deal .btn{font-size:1.07em;line-height:1.03}
+  #said{max-height:4.35em;overflow:auto}
+  .rules li.flagged{margin-block:.2em}
+}

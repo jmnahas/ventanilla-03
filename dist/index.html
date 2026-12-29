@@ -20,6 +20,7 @@
     <span><img src="assets/hora.png" alt=""><time id="hour"></time></span>
     <span><img src="assets/gente.png" alt="Atendidos"><span id="count"></span></span>
     <span id="lives" role="img"></span>
+    <span id="wallet" hidden></span>
   </div>
   <nav aria-label="Opciones del juego">
     <button id="audio" aria-label="Sonido" aria-pressed="true"><img alt="" src="assets/sonido.png"></button>
@@ -36,9 +37,10 @@
     <img class="files" src="assets/archivos.png" alt="">
     <img class="mate" src="assets/mate.png" alt="">
   </div>
+  <div id="said" hidden></div>
   <div class="bubble" aria-live="polite"><h2 id="name"></h2><span id="speech"></span></div>
 </section>
-<section class="desk" aria-label="Mesa de trabajo">
+<section class="desk" id="desk" aria-label="Mesa de trabajo">
   <div class="papers">
     <article class="rules">
       <div class="rings"></div>
@@ -50,7 +52,7 @@
       <div class="country"><img src="assets/sol.png" alt=""><div>REPÚBLICA ARGENTINA<small>DOCUMENTO NACIONAL DE IDENTIDAD</small></div></div>
       <div class="data">
         <img alt="" id="photo">
-        <div><small>Apellido</small><b id="surname"></b><small>Nombre</small><b id="first"></b><small>Documento</small><b id="dni"></b></div>
+        <div><small>Apellido</small><b id="surname" data-point="dni-name"></b><small>Nombre</small><b id="first" data-point="dni-name"></b><small>Documento</small><b id="dni" data-point="dni-id"></b></div>
       </div>
       <div class="barcode"></div>
       <span class="idflag"></span>
@@ -59,6 +61,16 @@
       <div id="tabs" role="group" aria-label="Papeles entregados"></div>
       <article id="paper" class="form" aria-live="polite"></article>
     </div>
+  </div>
+  <div class="controls" id="inspect" hidden>
+    <div id="guide" role="status"></div>
+    <button class="btn amber" id="undo" hidden>Deshacer</button>
+    <button class="btn red" id="cancel">Salir</button>
+  </div>
+  <div class="controls" id="deal" hidden>
+    <div class="risk"><div class="banknote"><img src="assets/sol.png" alt=""><span id="price"></span></div><span>1 en 3 de perder<br> una vida y el pago</span></div>
+    <button class="btn green" id="take">Cobrar y aprobar</button>
+    <button class="btn red" id="refuse">No acepto</button>
   </div>
   <div class="controls" id="actions">
     <button class="btn amber" id="mark"><img alt="" src="assets/lapiz.png"><span>Marcar error</span></button>
@@ -69,6 +81,7 @@
     <div role="status" id="verdict"></div><button class="btn amber" id="next">Siguiente</button>
   </div>
 </section>
+<div id="thread" aria-hidden="true" hidden><svg><path/><path/></svg></div>
 </main>
 <dialog aria-labelledby="title"><div class="dialoghead"><h2 id="title"></h2><button id="close" aria-label="Cerrar">×</button></div><div id="body"></div></dialog>
 <noscript>Activá JavaScript para jugar.</noscript>
